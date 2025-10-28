@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Theme tokens (light) */
+  --radius: 16px;
+  --shadow-brass: 0 1px 0 #DABE72 inset, 0 10px 30px rgba(20,26,32,0.35);
+
+  --color-brass: #C9A44B;
+  --color-brass-ink: #3E2E12;
+  --color-bronze: #8C6B32;
+  --color-teal-sky: #A9D3D9;
+  --color-deep-teal: #0F4C5A;
+  --color-slate-900: #141A20;
+  --color-slate-700: #27323B;
+  --color-slate-100: #E7EEF2;
+  --color-ember: #E9743C;
+  --color-steam: #D9E4E6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Slightly deepen in dark */
+    --color-slate-900: #0e1419;
+    --color-slate-700: #22303a;
+    --shadow-brass: 0 1px 0 rgba(218,190,114,0.6) inset, 0 12px 32px rgba(0,0,0,0.55);
+  }
+}
+
+/* Decorative helpers (and all @apply rules) live inside Tailwind layers */
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-brass to-teal-sky bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/70 border border-white/60 shadow-sm;
+  }
+
+  /* Simple utility for input styling */
+  .input {
+    @apply relative w-full rounded-steam border bg-steam/80 px-3 py-2 text-sm shadow-sm outline-none ring-0 transition;
+    @apply border-bronze/40 text-slate-900 placeholder-slate-700/60;
+  }
+  .input:focus {
+    @apply ring-2 ring-deep-teal border-deep-teal/50;
+    outline: 2px solid var(--color-teal-sky);
+    outline-offset: 2px;
+  }
+  .input::placeholder { opacity: .8; }
+
+  /* Rivet caps on inputs */
+  .input.riveted {
+    position: relative;
+  }
+  .input.riveted::before,
+  .input.riveted::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px; height: 8px;
+    background: radial-gradient(circle at 30% 30%, #fff, #d9c37a 60%, #7a5d22 61%);
+    border-radius: 9999px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.15), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .input.riveted::before { left: 8px; }
+  .input.riveted::after { right: 8px; }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-steam px-4 py-2 text-sm font-semibold text-slate-900 shadow-brass transition disabled:opacity-50 select-none;
+    background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(0,0,0,.0)) , var(--color-brass);
+    box-shadow: var(--shadow-brass);
+  }
+  .btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus { outline: 2px solid var(--color-teal-sky); outline-offset: 2px; }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-steam px-3 py-2 text-sm font-medium text-slate-100 transition disabled:opacity-50 select-none;
+    background-color: var(--color-deep-teal);
+  }
+  .btn-secondary:hover { background-color: #0C3D49; transform: translateY(-2px); }
+  .btn-secondary:focus { outline: 2px solid var(--color-teal-sky); outline-offset: 2px; }
+
+  .btn-destructive {
+    @apply inline-flex items-center justify-center rounded-steam px-3 py-2 text-sm font-semibold transition select-none;
+    color: var(--color-slate-900);
+    background-color: var(--color-ember);
+  }
+  .btn-destructive:hover { filter: brightness(1.05); transform: translateY(-2px); }
+  .btn-destructive:focus { outline: 2px solid var(--color-teal-sky); outline-offset: 2px; }
+
+  .label { @apply mb-1 block text-sm font-semibold text-slate-700; }
+  .muted { @apply text-slate-500; }
+
+  .card { @apply rounded-steam border p-5 shadow-sm; }
+  .card .card-title { @apply font-display text-slate-900 text-base tracking-wide; }
+
+  .navbar { @apply sticky top-0 z-40 backdrop-blur border-b; }
+  .navbar .pill { @apply rounded-full bg-teal-sky text-slate-900 px-3 py-1 text-sm font-medium hover:brightness-105; }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-teal-sky/70 px-2 py-1 text-xs font-medium text-slate-900;
+  }
+}
+
+.pulse-pop {
+  animation: pulse-pop 600ms ease-out;
+}
+
+@keyframes pulse-pop {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Navbar riveted bar */
+.navbar {
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.08)), var(--color-slate-900);
+  border-color: rgba(201,164,75,.45);
+}
+.navbar .gear:hover { animation: gear-spin 200ms ease-out forwards; }
+
+/* Plaque headings */
+.plaque {
+  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(0,0,0,.1)), var(--color-brass);
+  box-shadow: var(--shadow-brass);
+  @apply inline-flex items-center gap-2 rounded-md px-2 py-1 text-[13px] font-semibold text-slate-900;
+}
+.plaque::before {
+  content: '';
+  width: 14px; height: 14px;
+  background: url('/decals/pocketwatch-bullet.svg') center/contain no-repeat;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
